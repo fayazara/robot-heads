@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type MouseEvent } from 'react';
 import type { RobotHeadProps, RobotHeadShape, RobotHeadState } from './types';
 import { getShape } from './tv/geometry';
-import { RobotSim, restPose } from './tv/sim';
+import { RobotSim, restPose, straightPose } from './tv/sim';
 import { RobotRenderer, frameFor, type Palette } from './tv/render';
 import { linear } from './tv/light';
 import { parseColor } from './color';
@@ -62,6 +62,7 @@ export const RobotHead = forwardRef<HTMLCanvasElement, RobotHeadProps>(function 
     screenColor = '#e8f2ff',
     speed = 1,
     paused = false,
+    static: isStatic = false,
     interactive = true,
     floorShadow = true,
     antenna = true,
@@ -82,7 +83,7 @@ export const RobotHead = forwardRef<HTMLCanvasElement, RobotHeadProps>(function 
   const stateKey: RobotHeadState = state in labels ? state : 'idle';
   const shapeKey: RobotHeadShape = robotHeadShapes.includes(shape) ? shape : 'rectangle';
   const seedValue = Math.min(1, Math.max(0, seed ?? hashSeed(reactId)));
-  const still = paused || !(speed > 0);
+  const still = isStatic || paused || !(speed > 0);
 
   const sim = useRef<RobotSim | null>(null);
   const renderer = useRef<RobotRenderer | null>(null);
@@ -119,7 +120,7 @@ export const RobotHead = forwardRef<HTMLCanvasElement, RobotHeadProps>(function 
     if (!ctx) return;
     if (!renderer.current) renderer.current = new RobotRenderer();
     const s = sim.current!;
-    renderer.current.draw(ctx, f, dpr, animated ? s.pose : restPose(stateKey), animated ? s : null, stateKey, getShape(shapeKey), pal.current, { floorShadow: shadowRef.current, antenna: antennaRef.current });
+    renderer.current.draw(ctx, f, dpr, animated ? s.pose : isStatic ? straightPose : restPose(stateKey), animated ? s : null, stateKey, getShape(shapeKey), pal.current, { floorShadow: shadowRef.current, antenna: antennaRef.current });
   };
 
   useEffect(() => {
@@ -142,7 +143,7 @@ export const RobotHead = forwardRef<HTMLCanvasElement, RobotHeadProps>(function 
       paint(true);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [still, size, stateKey, shapeKey, color, trimColor, screenColor, floorShadow, antenna]);
+  }, [still, isStatic, size, stateKey, shapeKey, color, trimColor, screenColor, floorShadow, antenna]);
 
   const click = (e: MouseEvent<HTMLSpanElement>) => {
     if (interactive && !still) sim.current?.poke();

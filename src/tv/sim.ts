@@ -348,9 +348,12 @@ export class RobotSim {
   }
 }
 
+/** Facing straight ahead, level and untouched: the pose of static heads. */
+export const straightPose: RobotPose = { yaw: 0, pitch: 0, roll: 0, x: 0, lift: 0, sx: 1, sy: 1, antennaX: 0, antennaZ: 0 };
+
 /** The still pose of a state, for reduced motion and paused heads. */
 export function restPose(state: RobotHeadState): RobotPose {
-  const base: RobotPose = { yaw: 0, pitch: 0, roll: 0, x: 0, lift: 0, sx: 1, sy: 1, antennaX: 0, antennaZ: 0 };
+  const base = straightPose;
   switch (state) {
     case 'thinking': return { ...base, yaw: 0.24, pitch: 0.17, roll: -0.13 };
     case 'searching': return { ...base, yaw: 0.3, roll: -0.04 };

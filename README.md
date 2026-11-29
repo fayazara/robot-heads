@@ -44,7 +44,7 @@ Each state has its own face on the screen, its own motion and its own antenna li
 | State | Screen | Motion |
 |---|---|---|
 | `idle` | block eyes that blink and glance | looks around, hops now and then |
-| `thinking` | heavy-lidded eyes looking up, three pulsing dots | head tilted up, switching sides; amber light pulses |
+| `thinking` | 🤔: one brow raised over a wide eye, the other eye squinting, a lopsided mouth | head tilted up, switching sides; amber light pulses |
 | `searching` | darting eyes, a beam sweeping the whole screen | head sweeps side to side; cyan beacon |
 | `listening` | alert eyes over a live equaliser | head cocked, small nods; steady green light |
 | `speaking` | a mouth that moves with the words | bobs as it talks |
@@ -67,6 +67,7 @@ The list is exported as `robotHeadStates`.
   screenColor="#e8f2ff"   // the LEDs
   speed={1}               // multiplier on every animation
   paused={false}          // hold the state's still pose
+  static={false}          // no motion, facing straight ahead
   interactive             // follow the pointer, hop and spin on a click
   antenna                 // the antenna's stem and light; off, the knob stays
   floorShadow             // the soft shadow under the head
@@ -87,6 +88,7 @@ Its motion is not part of that box. Hops, the antenna's glow and the floor's sha
 - **Pointer play.** With `interactive` on (the default), the head and eyes follow a nearby pointer, and a click makes it hop with a full spin and a happy face.
 - **Small sizes.** For avatars in a list, `antenna={false}` drops the antenna's stem and its light, keeping the knob on top, so the head itself fills more of the box (the square, circle and hexagon grow; the wide rectangle is already as big as its width allows).
 - **Reduced motion.** With `prefers-reduced-motion: reduce`, or `paused`, the still pose of the state is drawn instead of the animation.
+- **Static.** `static` stops the animation too, but draws the head facing straight ahead, level and centred, whatever the state; only the face on the screen changes.
 - **Accessible by default.** The canvas has `role="img"` and an `aria-label` naming the state ("Robot, thinking"); pass your own `aria-label` to override it.
 - **Cheap to run many.** Every head on the page shares one animation loop, which sleeps while the tab is hidden, and heads of the same shape and size share their baked textures.
 

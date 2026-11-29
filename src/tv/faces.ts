@@ -99,13 +99,17 @@ export const FACES: Record<RobotHeadState, (g: Grid, f: FaceParams) => void> = {
   },
 
   thinking(g, f) {
-    /* eyes up toward the side it is turned to, lids heavy, a row of dots */
-    eyes(g, { ...f, lookX: f.lookX + f.side * 1.4, lookY: f.lookY - 1.2 }, 3, 1, 0, 0.45);
-    for (let i = 0; i < 3; i++) {
-      const p = (f.time * 1.6 - i * 0.22) % 1;
-      const pulse = p < 0.35 ? Math.sin((p / 0.35) * Math.PI) : 0;
-      rect(g, 6 + i * 4, 11 - (pulse > 0.5 ? 1 : 0), 2, 2, 0.28 + 0.72 * pulse);
-    }
+    /* 🤔: one brow arched high over a wide eye, the other low over a squint,
+       a mouth pulled up to one side; all toward the side it is turned to */
+    const side = f.side > 0 ? 1 : -1;
+    const m = (c: number, w: number) => (side > 0 ? c : COLS - c - w);
+    const lift = Math.sin(f.time * 2.2) > 0.6 ? -1 : 0;
+    const dx = Math.round(Math.sin(f.time * 0.7) * 0.6);
+    sprite(g, m(13 + dx, 5), 1 + lift, ['.###.', '#...#'], 0.8);
+    rect(g, m(14 + dx, 3), 4, 3, 4, 1);
+    sprite(g, m(6 + dx, 4), 2, side > 0 ? ['#...', '.###'] : ['...#', '###.'], 0.8);
+    rect(g, m(7 + dx, 3), 5, 3, 2, 1);
+    sprite(g, m(8, 5), 10, side > 0 ? ['...##', '###..'] : ['##...', '..###'], 0.85);
   },
 
   searching(g, f) {

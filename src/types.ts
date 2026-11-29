@@ -40,8 +40,14 @@ export interface RobotHeadProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
   screenColor?: string;
   /** Multiplier on every animation's speed. Default `1`. */
   speed?: number;
-  /** Freeze every animation on its current frame. */
+  /** Stop every animation and hold the state's still pose, its head tilted the way the state leans. */
   paused?: boolean;
+  /**
+   * Stop every animation and face straight ahead: the head level and still,
+   * the eyes centred. The screen still shows the state's face. Wins over
+   * `paused`.
+   */
+  static?: boolean;
   /** Follow the pointer with the eyes and head, and hop and spin on a click. Default `true`. */
   interactive?: boolean;
   /**

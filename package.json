@@ -1,6 +1,6 @@
 {
   "name": "robot-heads",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Animated 3D robot heads for React: glossy TV-headed bots in four shapes, with LED-matrix faces that show what an agent is doing (thinking, searching, listening, speaking and more). 2D canvas, no WebGL, no runtime dependencies.",
   "keywords": [
     "react",
